@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figuru Préstamos</title>
+
+<style>
+body{
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin:0;
+  background:#f1f5f9;
+  color:#1e293b;
+}
+
+header{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  color:white;
+  padding:70px 20px;
+  text-align:center;
+}
+
+header h1{
+  margin:0;
+  font-size:38px;
+}
+
+header p{
+  opacity:0.9;
+}
+
+.container{
+  padding:50px 20px;
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  width:300px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card h2{
+  margin-top:0;
+  color:#1e3a8a;
+}
+
+.price{
+  font-size:20px;
+  margin:10px 0;
+  font-weight:bold;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 20px;
+  background:#22c55e;
+  color:white;
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+.btn:hover{
+  background:#16a34a;
+}
+
+.form-section{
+  max-width:700px;
+  margin:50px auto;
+  background:white;
+  padding:40px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.submit-btn{
+  width:100%;
+  padding:14px;
+  background:#1e3a8a;
+  color:white;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.submit-btn:hover{
+  background:#172554;
+}
+
+.success{
+  display:none;
+  margin-top:15px;
+  color:green;
+  font-weight:bold;
+}
+
+.poliza{
+  max-width:700px;
+  margin:40px auto;
+  text-align:center;
+  font-size:14px;
+  color:#475569;
+}
+
+footer{
+  margin-top:60px;
+  background:#0f172a;
+  color:white;
+  padding:25px;
+  text-align:center;
+  font-size:14px;
+}
+
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:15px 18px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Figuru Préstamos</h1>
+  <p>Elegí tu opción y completá tu solicitud online</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>$200.000</h2>
+    <p>30% interés total - 6 cuotas</p>
+    <p class="price" id="cuota1"></p>
+    <a href="https://mpago.li/2U9vT6t" target="_blank" class="btn">Pagar Póliza</a>
+  </div>
+
+  <div class="card">
+    <h2>$500.000</h2>
+    <p>25% interés total - 6 cuotas</p>
+    <p class="price" id="cuota2"></p>
+    <a href="https://mpago.la/1Q8PkC2" target="_blank" class="btn">Pagar Póliza</a>
+  </div>
+
+  <div class="card">
+    <h2>$1.000.000</h2>
+    <p>15% interés total - 6 cuotas</p>
+    <p class="price" id="cuota3"></p>
+    <a href="https://mpago.la/1AJfeiB" target="_blank" class="btn">Pagar Póliza</a>
+  </div>
+
+</div>
+
+<div class="poliza">
+  Para acceder al préstamo se abona una póliza de seguro de <strong>$50.000</strong>.<br>
+  El importe será reintegrado al finalizar el pago total de las 6 cuotas.<br>
+  Sujeto a evaluación crediticia. Operamos en Argentina.
+</div>
+
+<div class="form-section">
+  <h3>Solicitud de Préstamo</h3>
+  <form onsubmit="enviarFormulario(event)">
+    <input type="text" placeholder="Nombre completo" required>
+    <input type="text" placeholder="DNI" required>
+    <input type="email" placeholder="Email" required>
+    <input type="tel" placeholder="Teléfono" required>
+    <select required>
+      <option value="">Seleccionar monto</option>
+      <option>$200.000</option>
+      <option>$500.000</option>
+      <option>$1.000.000</option>
+    </select>
+    <button class="submit-btn">Enviar Solicitud</button>
+  </form>
+  <div class="success" id="mensajeExito">
+    Solicitud enviada correctamente. Nos contactaremos a la brevedad.
+  </div>
+</div>
+
+<footer>
+© 2026 Figuru Préstamos | Argentina  
+Contacto: tuemail@ejemplo.com
+</footer>
+
+<a href="https://wa.me/5491100000000" target="_blank" class="whatsapp">
+WhatsApp
+</a>
+
+<script>
+function calcularCuota(monto, interes){
+  let total = monto + (monto * interes);
+  let cuota = total / 6;
+  return cuota.toLocaleString("es-AR",{minimumFractionDigits:2});
+}
+
+document.getElementById("cuota1").innerHTML =
+"6 cuotas de $" + calcularCuota(200000,0.30);
+
+document.getElementById("cuota2").innerHTML =
+"6 cuotas de $" + calcularCuota(500000,0.25);
+
+document.getElementById("cuota3").innerHTML =
+"6 cuotas de $" + calcularCuota(1000000,0.15);
+
+function enviarFormulario(e){
+  e.preventDefault();
+  document.getElementById("mensajeExito").style.display = "block";
+}
+</script>
+
+</body>
+</html>
